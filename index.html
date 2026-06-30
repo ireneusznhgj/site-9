@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS GAMES EOOD | Premium Gaming & Amusement</title>
+    <meta name="description" content="Premier operator in gambling industries, amusement, and interactive recreation software.">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* DESIGN SYSTEM: NEON CYBER-CASINO */
+        :root {
+            --bg-base: #09050e;         /* Deep Violet-Black */
+            --bg-panel: #140b1f;        /* Dark Purple Slate */
+            --accent-main: #e81cff;     /* Neon Magenta */
+            --accent-glow: rgba(232, 28, 255, 0.4);
+            --text-main: #f8fafc;       /* Crisp White */
+            --text-muted: #a1a1aa;      /* Muted Silver */
+            --border-light: rgba(232, 28, 255, 0.2);
+            
+            --font-display: 'Playfair Display', 'Georgia', serif;
+            --font-body: 'Inter', system-ui, sans-serif;
+            --font-mono: 'Courier New', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background-color: var(--bg-base);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Ambient Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(232, 28, 255, 0.05) 0%, transparent 60%);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(9, 5, 14, 0.85);
+            backdrop-filter: blur(15px);
+            padding: 22px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* CSS Logo Icon: Neon Hexagon */
+        .logo-icon {
+            width: 30px; height: 30px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            border: 2px solid var(--accent-main);
+            transform: rotate(30deg);
+            border-radius: 4px;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+        .logo-icon::after {
+            content: '';
+            width: 12px; height: 12px;
+            background: var(--accent-main);
+            border-radius: 2px;
+        }
+
+        .nav-links { display: flex; gap: 40px; font-weight: 500; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 2px;}
+        .nav-links a { text-decoration: none; color: var(--text-muted); transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent-main); text-shadow: 0 0 8px var(--accent-glow); }
+
+        .btn-nav {
+            background: transparent;
+            color: var(--accent-main) !important;
+            padding: 10px 28px;
+            border: 1px solid var(--accent-main);
+            transition: all 0.3s;
+            font-family: var(--font-display);
+            letter-spacing: 1px;
+            border-radius: 3px;
+        }
+        .btn-nav:hover { background: var(--accent-main); color: var(--bg-base) !important; box-shadow: 0 0 20px var(--accent-glow); }
+
+        /* --- HERO SECTION --- */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 5% 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 60px;
+            align-items: center;
+            width: 100%;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            font-family: var(--font-mono);
+            color: var(--accent-main);
+            font-size: 0.85rem;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--accent-main);
+            padding-bottom: 5px;
+        }
+
+        header h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 5vw, 5rem);
+            line-height: 1.1;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .text-accent {
+            color: var(--accent-main);
+            font-style: italic;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 550px;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-main), #9d00ff);
+            color: var(--bg-base);
+            padding: 20px 45px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px var(--accent-glow);
+            border-radius: 3px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(232, 28, 255, 0.6);
+            filter: brightness(1.2);
+        }
+
+        /* Abstract CSS Graphic: Neon Rings / Roulette Concept */
+        .hero-graphic {
+            position: relative;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ring-outer {
+            width: 380px; height: 380px;
+            border: 2px dashed var(--border-light);
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spinSlow 25s linear infinite;
+        }
+
+        .ring-inner {
+            width: 250px; height: 250px;
+            border: 3px solid rgba(232, 28, 255, 0.1);
+            border-top: 3px solid var(--accent-main);
+            border-bottom: 3px solid var(--accent-main);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: spinFast 10s linear infinite reverse;
+            box-shadow: 0 0 40px var(--accent-glow);
+        }
+
+        .ring-core {
+            width: 100px; height: 100px;
+            background: var(--bg-panel);
+            border: 2px solid var(--accent-main);
+            border-radius: 4px;
+            transform: rotate(45deg);
+            box-shadow: inset 0 0 20px var(--accent-glow), 0 0 20px var(--accent-glow);
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+        @keyframes spinFast { 100% { transform: rotate(360deg); } }
+        @keyframes pulse { 100% { transform: rotate(45deg) scale(1.1); box-shadow: inset 0 0 30px var(--accent-glow), 0 0 40px var(--accent-glow); } }
+
+        /* --- OPERATIONS GRID --- */
+        .section {
+            padding: 120px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--text-main);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--bg-panel);
+            border: 1px solid rgba(255,255,255,0.03);
+            padding: 50px 40px;
+            transition: all 0.4s;
+            position: relative;
+            text-align: left;
+            border-radius: 6px;
+        }
+
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+            background: var(--accent-main); opacity: 0; transition: opacity 0.4s ease;
+            border-radius: 6px 6px 0 0;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--border-light);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), inset 0 0 15px rgba(232, 28, 255, 0.05);
+        }
+        .service-card:hover::before { opacity: 1; }
+
+        .card-icon {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--accent-main);
+            margin-bottom: 25px;
+            display: inline-block;
+            font-style: italic;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* --- APP PROMO (SOFTWARE PUBLISHING) --- */
+        .app-promo {
+            background: linear-gradient(135deg, var(--bg-panel) 0%, #050208 100%);
+            border: 1px solid var(--border-light);
+            padding: 100px 5%;
+            margin: 80px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.9);
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .app-text h2 {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .app-list { list-style: none; margin: 40px 0; }
+        .app-list li {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+        .app-list li::before {
+            content: '❖'; color: var(--accent-main); font-size: 1.2rem;
+        }
+
+        /* Mobile Mockup */
+        .mockup-phone {
+            width: 100%; max-width: 320px; height: 620px;
+            margin: 0 auto; background: #000;
+            border: 4px solid #1a1a24; border-radius: 40px;
+            padding: 12px;
+            box-shadow: 0 0 50px rgba(232, 28, 255, 0.15);
+            display: flex; flex-direction: column; z-index: 2;
+        }
+
+        .phone-screen {
+            flex: 1; background: var(--bg-base);
+            border-radius: 28px; overflow: hidden;
+            display: flex; flex-direction: column;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .ui-header {
+            padding: 30px 20px 20px;
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: 1.2rem; color: var(--accent-main);
+            letter-spacing: 3px; text-transform: uppercase;
+        }
+
+        .ui-content { padding: 0 20px 20px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
+
+        .balance-card {
+            background: linear-gradient(135deg, rgba(232, 28, 255, 0.1), rgba(0,0,0,0));
+            border: 1px solid var(--border-light);
+            border-radius: 12px; padding: 25px 20px; text-align: center;
+        }
+        
+        .ui-module {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 15px; border-radius: 8px;
+        }
+        .ui-module-title { font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent-main); margin-bottom: 5px; text-transform: uppercase;}
+        
+        .ui-btn {
+            margin-top: auto; background: var(--accent-main); color: var(--bg-base);
+            text-align: center; padding: 16px; font-family: var(--font-display);
+            font-weight: 700; text-transform: uppercase; border-radius: 4px; letter-spacing: 1px;
+        }
+
+        /* --- VERIFICATION REGISTRY --- */
+        .registry-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+        }
+
+        .data-panel {
+            background: rgba(20, 11, 31, 0.5);
+            border: 1px solid var(--border-light);
+            padding: 50px;
+            border-radius: 6px;
+        }
+
+        .data-row {
+            margin-bottom: 25px; padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .data-row:last-child { border: none; margin: 0; padding: 0; }
+
+        .data-label {
+            font-family: var(--font-mono); font-size: 0.75rem;
+            color: var(--text-muted); margin-bottom: 5px;
+            display: block; text-transform: uppercase; letter-spacing: 1px;
+        }
+
+        .data-value {
+            font-size: 1.1rem; color: var(--accent-main); line-height: 1.6;
+            font-family: var(--font-display);
+        }
+
+        form { display: flex; flex-direction: column; gap: 20px; }
+
+        input, textarea {
+            width: 100%; padding: 18px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.1);
+            font-family: var(--font-body); color: var(--text-main);
+            font-size: 1rem; transition: all 0.3s;
+            border-radius: 4px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none; border-color: var(--accent-main);
+            background: rgba(232, 28, 255, 0.05);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #050208; border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 100px 5% 40px; margin-top: 100px;
+        }
+
+        .footer-grid {
+            max-width: 1400px; margin: 0 auto; display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 60px; margin-bottom: 80px;
+        }
+
+        .footer-col h4 {
+            color: var(--accent-main); font-family: var(--font-display);
+            margin-bottom: 25px; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 2px;
+        }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 12px; }
+        .footer-col a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+        .footer-col a:hover { color: var(--text-main); }
+
+        .copyright {
+            text-align: center; padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #555; font-family: var(--font-mono); font-size: 0.8rem;
+        }
+
+        @media (max-width: 992px) {
+            .hero-grid, .app-promo, .registry-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hero-graphic { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <div class="logo-icon"></div>
+            SMS GAMES EOOD
+        </div>
+        <div class="nav-links">
+            <a href="#services">Operations</a>
+            <a href="#app">Interactive</a>
+            <a href="#registry">Identity</a>
+            <a href="#contact" class="btn-nav">Studio Login</a>
+        </div>
+    </nav>
+
+    <header>
+        <div class="hero-grid">
+            <div>
+                <div class="hero-tag">Gambling & Recreation Industries</div>
+                <h1>Next-Generation <br><span class="text-accent">Amusement</span>.</h1>
+                <p>SMS GAMES EOOD is a premier operator specializing in high-end gambling facilities, interactive lottery services, and digital recreation software.</p>
+                <a href="#app" class="btn-primary">Explore Digital Portal</a>
+            </div>
+            
+            <div class="hero-graphic">
+                <div class="ring-outer">
+                    <div class="ring-inner">
+                        <div class="ring-core"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="services" class="section">
+        <div class="section-header">
+            <h2>Core Operations</h2>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="card-icon">I.</div>
+                <h3>Gambling Industries</h3>
+                <p>Establishing and operating premium gaming facilities. We provide secure, highly regulated, and immersive gambling environments for our clientele.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">II.</div>
+                <h3>Amusement & Recreation</h3>
+                <p>Managing state-of-selected amusement parks and arcades, focusing on the intersection of physical entertainment and digital interactivity.</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon">III.</div>
+                <h3>Lottery Services</h3>
+                <p>Administrating comprehensive lottery systems, ensuring transparency, massive payout potential, and seamless digital ticket integration.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="app" class="section" style="padding-top: 0; border: none;">
+        <div class="app-promo">
+            <div class="app-text">
+                <div class="hero-tag" style="border-bottom: none; border-left: 2px solid var(--accent-main); padding-left: 10px;">Google Play Developer Entity</div>
+                <h2>SMS Interactive <br>Mobile Hub</h2>
+                <p style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 20px; font-weight: 300;">
+                    To extend our entertainment ecosystem into the digital space, <strong>SMS GAMES EOOD operates as an official Software Publisher on mobile platforms.</strong>
+                </p>
+                <p style="color: var(--text-muted); line-height: 1.8; font-weight: 300;">
+                    The <em>SMS Interactive Hub</em> app serves as a premium portal for our users. Manage your digital lottery portfolio, access exclusive gambling modules, and sync your loyalty rewards directly on Android devices.
+                </p>
+                
+                <ul class="app-list">
+                    <li>Digital Lottery: Secure ticket acquisition and live result tracking.</li>
+                    <li>Loyalty Integration: Seamless sync with our physical amusement venues.</li>
+                    <li>Software Publishing: Official distributor of proprietary gaming apps.</li>
+                    <li>Global Compliance: Fully regulated within the Google Play ecosystem.</li>
+                </ul>
+            </div>
+            
+            <div class="mockup-phone">
+                <div class="phone-screen">
+                    <div class="ui-header">SMS_HUB</div>
+                    <div class="ui-content">
+                        
+                        <div class="balance-card">
+                            <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);">ACTIVE JACKPOT</span>
+                            <div style="font-family: var(--font-display); font-size: 2.2rem; color: var(--text-main);">€3,800,000</div>
+                        </div>
+
+                        <div class="ui-module">
+                            <div class="ui-module-title">PUBLISHER</div>
+                            <div style="font-size: 1rem; font-weight: 300;">SMS Games EOOD</div>
+                        </div>
+
+                        <div class="ui-module">
+                            <div class="ui-module-title">SOFTWARE COMPONENT</div>
+                            <div style="color: var(--text-muted); font-family: var(--font-body); font-size: 0.9rem;">Lottery & Tracker Module v2.8</div>
+                        </div>
+
+                        <div class="ui-btn">ACCESS ACCOUNT</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="registry" class="section">
+        <div class="section-header">
+            <h2>Corporate Database Registry</h2>
+        </div>
+        <div class="registry-grid">
+            
+            <div class="data-panel">
+                <div class="data-row">
+                    <span class="data-label">Legal Entity Name</span>
+                    <span class="data-value">SMS GAMES EOOD</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Key Principal</span>
+                    <span class="data-value">TODOR DIMITROV</span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Industry Classification Profile</span>
+                    <span class="data-value" style="font-size: 0.95rem; line-height: 1.8; font-family: var(--font-body); font-weight: 300; color: var(--text-main);">
+                        • Gambling Industries<br>
+                        • Amusement, Gambling, and Recreation Industries<br>
+                        • Arts, Entertainment, and Recreation<br>
+                        • Gambling and Lottery Services<br>
+                        • Amusement Parks and Arcades
+                    </span>
+                </div>
+                <div class="data-row">
+                    <span class="data-label">Registered Headquarters</span>
+                    <span class="data-value" style="color: var(--text-main); font-family: var(--font-body);">18 Ul. Georgi Zozov str. Lokorsko,<br>Stolichna, 1513 Bulgaria</span>
+                </div>
+                <div class="data-row" style="border: none;">
+                    <span class="data-label">Official Developer Endpoint</span>
+                    <span class="data-value" style="text-transform: lowercase;"><a href="mailto:info@smsgames.cloud" style="color: var(--accent-main); text-decoration: none;">info@smsgames.cloud</a></span>
+                </div>
+            </div>
+
+            <div id="contact">
+                <h3 style="font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 20px;">Corporate Inquiries</h3>
+                <p style="color: var(--text-muted); margin-bottom: 40px; font-weight: 300;">Contact our operations office regarding amusement logistics, lottery partnerships, or to request mobile application support.</p>
+                
+                <form action="mailto:info@smsgames.cloud" method="POST" enctype="text/plain">
+                    <input type="text" placeholder="Name / Organization" required>
+                    <input type="email" placeholder="Corporate Email Address" required>
+                    <textarea placeholder="Describe your inquiry or app support request..." rows="4" required></textarea>
+                    <button type="submit" class="btn-primary" style="width: 100%; border: 1px solid var(--accent-main); cursor: pointer; box-shadow: none;">Send Transmission</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 20px; font-size: 1rem;">
+                    <div class="logo-icon" style="width: 20px; height: 20px; box-shadow: none; border-width: 1px;"></div>
+                    SMS GAMES EOOD
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.85rem; font-weight: 300;">Delivering premium amusement, regulated gambling environments, and interactive software experiences.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Digital Platforms</h4>
+                <ul>
+                    <li><a href="#">Google Play Publisher Status</a></li>
+                    <li><a href="#">Report Software Bug</a></li>
+                    <li><a href="#" style="color: var(--text-main); font-weight: bold;">Request Account & Data Deletion</a></li>
+                    <li><a href="#">Lottery API Documentation</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Legal & Compliance</h4>
+                <ul>
+                    <li><a href="#">Responsible Gaming Policy</a></li>
+                    <li><a href="#">Software Publishing Terms</a></li>
+                    <li><a href="#">Privacy Policy (GDPR)</a></li>
+                    <li><a href="#">Venue Liability Terms</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 SMS GAMES EOOD. Operations & Interactive Systems.
+        </div>
+    </footer>
+
+</body>
+</html>
